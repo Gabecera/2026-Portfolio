@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gabriel Peguero — Front-End & Mobile Developer</title>
+<script>
+const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+let preference;
+try{preference=localStorage.getItem('gp-theme')}catch{}
+function applyTheme(){
+ const dark=preference?preference==='dark':systemTheme.matches;
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ if(!dark)document.querySelector('.cursor-glow')?.classList.remove('visible');
+ const button=document.querySelector('#theme');
+ if(button)button.title=button.ariaLabel= 'Switch to '+(dark?'light':'dark')+' mode';
+}
+applyTheme();
+systemTheme.addEventListener('change',applyTheme);
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#191916;font:16px Arial,Helvetica,sans-serif}button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:0;padding:0;text-decoration:none}button:hover,a:hover{color:#354bd6}button:focus-visible,a:focus-visible{outline:3px solid #5774ff;outline-offset:3px}
+body>header,footer,main{width:89%;max-width:1650px;margin:auto;display:flex;align-items:center;justify-content:space-between}body>header{height:105px}nav,footer div,.actions,.brand{display:flex;align-items:center;gap:30px}nav,footer,.actions{font-size:15px;font-weight:500}.brand{font-weight:800;font-size:26px;letter-spacing:-2px;gap:9px}.star{width:33px;height:33px;display:inline-block;background:repeating-conic-gradient(#384ee6 0 15deg,transparent 15deg 30deg);border-radius:50%;transition:transform .6s}.brand:hover .star{transform:rotate(90deg)}
+main{min-height:calc(100svh - 188px);padding:4vh 0 7vh;gap:4%}.bio{width:43%}.tag{font:12px monospace;letter-spacing:1.3px;text-transform:uppercase;display:flex;align-items:center;gap:10px}.tag:before{content:"";width:9px;height:9px;background:#394fe3;border-radius:50%}h1{font-size:clamp(68px,7.9vw,154px);line-height:.9;letter-spacing:-.084em;margin:30px 0;font-weight:600}h1 span{color:#384ee6}p{line-height:1.55;color:#53534f}.bio p{max-width:400px;font-size:clamp(17px,1.35vw,23px);letter-spacing:-.025em;margin:0 0 32px}.pill{background:#191916;color:white;border-radius:50px;padding:16px 24px;display:inline-flex;align-items:center;gap:20px}.pill:hover{background:#384ee6;color:white}.under{border-bottom:1px solid;padding:4px 0}
+.gallery{width:53%;position:relative}.strip{height:clamp(425px,40vw,730px);display:flex;gap:clamp(7px,.85vw,18px)}.panel{flex:0 0 20%;position:relative;border-radius:clamp(14px,1.5vw,26px);overflow:hidden;isolation:isolate;background:#21262b;color:white;transition:flex .65s cubic-bezier(.22,.75,.25,1)}.panel.current{flex:1 0 20%}.panel:hover{color:white}.panel:before,.panel:after{content:"";position:absolute;inset:0;z-index:-1}.panel:before{background:var(--bg);background-position:center;background-size:cover;filter:brightness(.62)}.panel:after{background:linear-gradient(transparent 59%,#080913d9)}.panel.current:before{filter:none}.panel.mobile:before{background:radial-gradient(ellipse at 70% 20%,#f1ffe1,transparent 60%),linear-gradient(135deg,#a9d6c7,#568f85)}.panel img{position:absolute;z-index:-1;height:94%;left:50%;top:6%;transform:translateX(-50%) rotate(-8deg);border-radius:20% / 10%;box-shadow:6px 15px 32px #09222355;transition:opacity .45s;opacity:.52}.current img{opacity:1}.panel:nth-child(2):before{background-position:6% center}.caption{position:absolute;bottom:26px;left:50%;writing-mode:vertical-rl;transform:translateX(-50%);white-space:nowrap;font-size:clamp(14px,1.15vw,20px);font-weight:600}.current .caption{writing-mode:horizontal-tb;left:7%;transform:none;font-size:clamp(18px,1.6vw,28px);letter-spacing:-.035em}.go{position:absolute;bottom:19px;right:6%;border-radius:50%;width:40px;height:40px;background:white;color:black;font-size:23px;display:none;place-items:center}.current .go{display:grid}.controls{display:flex;align-items:center;gap:10px;margin-top:18px;font:12px monospace;letter-spacing:1px}.controls span:first-child{margin-right:auto}.circle{width:36px;height:36px;border-radius:50%;border:1px solid #cccac2;font:20px Arial}.circle:hover{background:#191916;color:white}footer{height:83px;border-top:1px solid #d9d8d1;font-size:14px}footer>span{color:#666}dialog{width:min(720px,93vw);border:0;border-radius:24px;background:#faf9f5;color:inherit;padding:clamp(24px,4vw,50px);max-height:90svh}dialog::backdrop{background:#11132188;backdrop-filter:blur(6px)}dialog h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.06em;line-height:1;margin:24px 0}dialog h3{margin:22px 0 5px}dialog p{margin:8px 0 18px}dialog .circle{float:right}.pictures{display:flex;background:#dedfd9;border-radius:14px;gap:12px;justify-content:center;overflow:hidden;margin:24px 0}.pictures img{width:100%;object-fit:contain}.pictures.multi{padding:20px 10px}.multi img{width:29%;border-radius:19% / 10%}.actions{flex-wrap:wrap;gap:20px}.tech{color:#354bd6;font-size:14px}dialog a{overflow-wrap:anywhere}
+@media(max-width:900px){main{flex-direction:column;align-items:stretch;gap:40px;padding:42px 0}.bio,.gallery{width:100%}.bio p{max-width:500px}h1{font-size:clamp(62px,13vw,100px);margin:22px 0}body>header{height:75px}.strip{height:clamp(375px,85vw,530px)}.panel{flex-basis:9%}nav,footer div{gap:16px}nav,footer{font-size:13px}.tag{font-size:11px}.current .caption{bottom:22px}.go{width:30px;height:30px;font-size:18px}.brand{font-size:22px}.star{width:26px;height:26px}}
+@media(max-width:500px){.strip{height:98vw}.panel{flex-basis:16%}.current .caption{font-size:16px;left:6%}.go{right:4%;bottom:16px}.caption{font-size:13px}footer{flex-wrap:wrap;gap:8px}footer div{gap:14px}.actions{font-size:14px}.pill{padding:14px 20px}.tag{letter-spacing:.7px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.multi{align-items:center}.multi img{width:22%;min-width:0}.panel.current .caption{white-space:normal;text-align:left;max-width:72%}
+@media(max-width:600px){.pictures.multi{display:grid;grid-template-columns:repeat(2,44%)}.multi img{width:100%}}
+.pictures.screens{display:grid;grid-template-columns:100%;gap:14px;background:none;padding:0}.screens img{border-radius:12px}#theme{display:grid;place-items:center;width:38px;height:38px}
+#theme svg{width:19px;height:19px}
+#theme .sun,[data-theme=dark] #theme .moon{display:none}
+[data-theme=dark] #theme .sun{display:block}
+[data-theme=dark]{color-scheme:dark;background:#101116}
+[data-theme=dark] body{background:#101116;color:#f5f4ee}
+[data-theme=dark] dialog{background:#1b1d25;color:#f5f4ee}
+[data-theme=dark] :is(p,footer>span){color:#bbbeca}
+[data-theme=dark] :is(footer,.circle){border-color:#484b57}
+[data-theme=dark] :is(.tech,h1 span,a:hover,button:not(.panel):hover){color:#97a6ff}
+[data-theme=dark] .star{background:repeating-conic-gradient(#97a6ff 0 15deg,transparent 15deg 30deg)}
+[data-theme=dark] .tag:before{background:#97a6ff}
+[data-theme=dark] :is(.pill,.circle:hover){background:#f5f4ee;color:#101116}
+[data-theme=dark] :is(.pill:hover,.circle:hover){background:#97a6ff;color:#101116!important}
+[data-theme=dark] .pictures.multi{background:#30333e}
+[data-theme=dark] .panel{box-shadow:0 0 0 1px #ffffff26}
+@media(max-width:390px){nav{gap:10px}#theme{width:32px;height:32px}}
+.cursor-glow,.spot{display:none}
+@media (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+[data-theme=dark] .cursor-glow{display:block;position:fixed;inset:0 auto auto 0;width:clamp(560px,66vw,1020px);aspect-ratio:1;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(70,105,255,.12),rgba(83,123,255,.055) 43%,transparent 70%);opacity:0;transition:opacity .25s ease;z-index:-1}
+[data-theme=dark] .cursor-glow{background:radial-gradient(circle,rgba(73,117,255,.21),rgba(56,95,222,.095) 43%,transparent 70%)}
+.cursor-glow.visible{opacity:1}
+.cursor-glow::before,.spot::before{
+ content:"";position:absolute;inset:0;
+ background-image:linear-gradient(to right,currentColor 1px,transparent 1px),linear-gradient(to bottom,currentColor 1px,transparent 1px);
+ background-size:26px 26px;
+}
+.cursor-glow::before{
+ color:rgb(113 158 255 / .26);
+ background-position:calc(50% + 13px - var(--mx)) calc(50% + 13px - var(--my));
+ mask-image:radial-gradient(circle,#000 2%,transparent 53%);
+}
+.spot::before{
+ color:rgb(var(--tone)/.5);
+ mask-image:radial-gradient(circle 215px at var(--x,50%) var(--y,50%),black,transparent);
+}
+[data-theme=dark] .panel:hover .spot::after{
+ content:"";position:absolute;width:25px;height:25px;left:var(--cell-x);top:var(--cell-y);
+ background:rgb(var(--tone)/.19);
+}
+
+body{isolation:isolate}
+[data-key=listen]{--tone:66 245 182}
+[data-key=hanger]{--tone:220 252 147}
+[data-key=film]{--tone:255 59 88}
+[data-theme=dark] .panel:hover{box-shadow:0 0 0 1px rgb(var(--tone)/.65),0 0 36px rgb(var(--tone)/.18)}
+.spot{display:block;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .23s;border-radius:inherit;background:radial-gradient(circle 235px at var(--x,50%) var(--y,50%),rgb(var(--tone)/.32),transparent);mix-blend-mode:screen}
+[data-theme=dark] .panel:hover .spot{opacity:1}
+[data-theme=dark] :is(nav,.actions,footer,.controls,.brand,dialog){--accent:#ad8cff}
+[data-theme=dark] :is(a,button:not(.panel)){transition:filter .2s}
+[data-theme=dark] :is(a,button:not(.panel)):nth-child(even){--accent:#4be1ed}
+[data-theme=dark] :is(a,button:not(.panel)):hover{filter:drop-shadow(0 0 10px var(--accent,#ad8cff))}
+
+}
+[data-key=hanger]::before{background-position:46% center}
+dialog:has(.hanger-media){width:min(960px,94vw)}
+.hanger-media{display:grid;gap:18px}
+.hanger-media :is(video,img){width:100%;display:block;border-radius:12px}
+.hanger-media a{display:block;border-radius:12px}
+@media(any-hover:hover) and (prefers-reduced-motion:no-preference){
+[data-theme=dark] .hanger-media a:hover{--accent:#dcfc9377;outline:1px solid #dcfc93}
+}
+@media(max-width:600px){.panel.current .caption{max-width:calc(90% - 44px)}}
+
+/* The About panel follows the typography and color palette of the homepage. */
+dialog:has(.about-content){width:min(950px,94vw);padding:clamp(26px,4.5vw,56px)}
+.about-content{--about-accent:#384ee6;--about-rule:#deddd6;--about-hover:#efeee8}
+[data-theme=dark] .about-content{--about-accent:#97a6ff;--about-rule:#3c3f4b;--about-hover:#272a34}
+.about-content .tag{margin-bottom:22px}
+dialog .about-title{font-size:clamp(38px,5.5vw,68px);line-height:.99;letter-spacing:-.067em;font-weight:600;margin:0 0 22px;max-width:730px}
+.about-title>span{color:var(--about-accent)}
+.about-period{color:var(--about-accent)}
+dialog .about-lead{font-size:clamp(16px,1.6vw,19px);letter-spacing:-.025em;max-width:730px;line-height:1.5;margin:0 0 10px}
+dialog .about-intro{margin:0;max-width:700px}
+.about-grid{display:grid;grid-template-columns:1.16fr 1fr;gap:clamp(22px,3.7vw,44px);margin:29px 0 25px}
+dialog .about-label{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin:0 0 10px;color:var(--about-accent)}
+.about-project{display:grid;grid-template-columns:42px 1fr 18px;gap:11px;align-items:center;text-align:left;width:100%;padding:14px 6px 14px 0;border-top:1px solid var(--about-rule);border-radius:0;transition:background .2s,color .2s,padding .2s}
+.about-project:last-child{border-bottom:1px solid var(--about-rule)}
+.about-project strong,.about-credential strong{font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.3;display:block}
+.about-project small,.about-credential small,.about-footer small{display:block;color:#53534f;font-size:13px;line-height:1.4;margin-top:4px}
+[data-theme=dark] .about-project small,[data-theme=dark] .about-credential small,[data-theme=dark] .about-footer small{color:#bbbeca}
+.about-project-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--icon-bg);color:var(--icon-fg)}
+.about-project-icon svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.listening{--icon-bg:#d7eee4;--icon-fg:#237455}
+.streaming{--icon-bg:#f5dce1;--icon-fg:#a72e44}
+.wardrobe{--icon-bg:#e8efcc;--icon-fg:#4c641e}
+[data-theme=dark] .listening{--icon-bg:#27463b;--icon-fg:#7af2ba;--accent:#42f5b6}
+[data-theme=dark] .streaming{--icon-bg:#522d38;--icon-fg:#ff8599;--accent:#ff3b58}
+[data-theme=dark] .wardrobe{--icon-bg:#3c4927;--icon-fg:#dcfc93;--accent:#dcfc93}
+.about-arrow{font-size:16px;color:var(--about-accent);transition:transform .2s}
+@media(any-hover:hover){.about-project:hover{background:var(--about-hover);color:inherit;padding-left:5px}.about-project:hover .about-arrow{transform:translate(2px,-2px)}}
+[data-theme=dark] .about-project[data-project=listen]{--accent:#42f5b6}
+[data-theme=dark] .about-project[data-project=film]{--accent:#ff3b58}
+[data-theme=dark] .about-project[data-project=hanger]{--accent:#dcfc93}
+.about-credential{display:grid;grid-template-columns:42px 1fr;gap:9px;border-top:1px solid var(--about-rule);padding:14px 0}
+.about-credential:last-child{border-bottom:1px solid var(--about-rule)}
+.about-year{font:12px monospace;color:var(--about-accent);padding-top:3px}
+.about-footer{border-top:1px solid var(--about-rule);padding-top:17px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+dialog .about-footer p{font-size:14px;line-height:1.4;margin:0 0 5px}
+.about-footer .pill{flex:none;font-size:14px;padding:13px 17px;gap:18px}
+@media(max-width:650px){.about-break{display:none}.about-grid{grid-template-columns:1fr;gap:23px;margin:23px 0}.about-footer{flex-wrap:wrap}.about-content .tag{margin-bottom:16px}.about-content .about-title{max-width:90%}.about-project strong,.about-credential strong{font-size:16px}.about-project small,.about-credential small,.about-footer small{font-size:14px}}
+</style></head><body>
+<header><a class="brand" href="./" aria-label="Gabriel Peguero home"><i class="star"></i>GP</a><nav><button data-open="about">About</button><a href="resume.pdf" target="_blank">Résumé ↗</a><button data-open="contact">Contact</button><button class="circle" id="theme" aria-label="Switch theme"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7.4 7.4 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></nav></header>
+<main><section class="bio"><div class="tag">Front-end &amp; mobile developer</div><h1>Gabriel<br>Peguero<span>.</span></h1><p>I’m a military veteran based in New York. I build web and mobile apps inspired by the challenges I encounter in everyday life.</p><div class="actions"><button class="pill" data-open="contact">Get in touch <span>↗</span></button><button class="under" data-open="about">My background</button></div></section>
+<section class="gallery" aria-label="Selected work"><div class="strip">
+<button class="panel mobile current" data-key="listen"><img src="home.png" alt=""><span class="caption">Korean Listening App</span><span class="go" aria-hidden="true">↗</span></button>
+<button class="panel" style="--bg:url(film.png)" data-key="film"><span class="caption">Netflix Clone</span><span class="go" aria-hidden="true">↗</span></button>
+<button class="panel" style="--bg:url(hanger/closet.webp)" data-key="hanger"><span class="caption">Hanger</span><span class="go" aria-hidden="true">↗</span></button>
+</div>
+<div class="controls"><span>SELECTED WORK</span><span id="count" aria-live="polite">01 / 03</span><button class="circle" aria-label="Previous project" id="prev">←</button><button class="circle" aria-label="Next project" id="next">→</button></div></section></main>
+<footer><span>© Gabriel Peguero</span><div><a href="https://github.com/Gabecera">GitHub ↗</a><a href="https://www.linkedin.com/in/gabriel-peguero-60925741a">LinkedIn ↗</a></div></footer>
+<dialog><button class="circle" aria-label="Close" onclick="this.parentNode.close()">×</button><article></article></dialog>
+<script>
+applyTheme();
+document.querySelector('#theme').onclick=()=>{
+ preference=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ applyTheme();
+ try{localStorage.setItem('gp-theme',preference)}catch{}
+};
+const korean='Korean_Language_Learning_App',projects={
+listen:['Korean Listening App','I wanted to recognize words by ear while preparing for TOPIK Level 5. In hands-free mode, learners hear a Korean word, get two seconds to recall it, then hear its meaning and an example sentence.','I took the design from Figma to React Native with Expo and TypeScript. I built adjustable audio controls and a bilingual interface so learners can switch between English and Korean. The app adapts practice to missed words and charts progress toward a target grade.',['home','exams','library','menu'],'Figma · React Native · TypeScript · Expo · Supabase',korean],
+film:['Netflix Clone','I rebuilt my original JavaScript movie browser with React and Vite. Visitors can enter as guests, browse the catalog, preview trailers and save a watchlist.','I replaced repeated scrolling logic with a shared React hook and used localStorage to keep watchlists between visits. My Express server manages sign-in sessions and caches TMDB responses, keeping the API key on the server.',['film','catalog','login'],'React · Vite · Node.js · Express · TMDB','Netflix-Clone','https://netflix-clone-production-5e24.up.railway.app']};
+const modal=document.querySelector('dialog'),article=document.querySelector('article'),panels=[...document.querySelectorAll('.panel')];let current=0;
+function show(key){
+if(key==='about')article.innerHTML=`<section class="about-content">
+ <div class="tag">About me</div>
+ <h2 class="about-title">I build apps for<br class="about-break"> <span>everyday life<span class="about-period">.</span></span></h2>
+ <p class="about-lead">I’m a military veteran and front-end and mobile developer based in New York. My background in Korean language and history taught me to look closely at how people learn, think and solve problems.</p>
+ <p class="about-intro">I started my Korean listening app in Figma, then built the study screens in React Native and TypeScript. On the web, I use React for reusable components and CSS for interactions like the swaying hangers in my virtual closet.</p>
+ <div class="about-grid">
+  <section aria-label="Project inspirations">
+   <h3 class="about-label">What I build</h3>
+   <button class="about-project" data-project="listen" onclick="show('listen')"><span class="about-project-icon listening" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2Zm16 0h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z"/></svg></span><span><strong>Korean Listening App</strong><small>Practice listening anywhere and make vocabulary stick.</small></span><span class="about-arrow" aria-hidden="true">↗</span></button>
+   <button class="about-project" data-project="film" onclick="show('film')"><span class="about-project-icon streaming" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></span><span><strong>Netflix Clone</strong><small>Explore a smoother way to discover films, preview trailers and keep a watchlist.</small></span><span class="about-arrow" aria-hidden="true">↗</span></button>
+   <button class="about-project" data-project="hanger" onclick="show('hanger')"><span class="about-project-icon wardrobe" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 6a2.5 2.5 0 1 1 3.8 2.1L12 9v2l9 5.5a1.3 1.3 0 0 1-.7 2.5H3.7a1.3 1.3 0 0 1-.7-2.5l9-5.5"/></svg></span><span><strong>Hanger</strong><small>Make getting dressed easier by mixing what I own with what I’m shopping for.</small></span><span class="about-arrow" aria-hidden="true">↗</span></button>
+  </section>
+  <section class="about-background" aria-label="Education">
+   <h3 class="about-label">My background</h3>
+   <div class="about-credential"><span class="about-year">2026</span><div><strong>Front-End Developer Professional Certificate</strong><small>Meta via Coursera</small></div></div>
+   <div class="about-credential"><span class="about-year">2026</span><div><strong>BA in History</strong><small>Southern New Hampshire University</small></div></div>
+   <div class="about-credential"><span class="about-year">2018</span><div><strong>AA in Korean Language</strong><small>Defense Language Institute</small></div></div>
+  </section>
+ </div>
+ <div class="about-footer">
+  <div><p>I use Node.js and Supabase for backend work and AI coding tools to help build and debug features.</p><small>Open to junior front-end and mobile roles in New York or remotely.</small></div>
+  <a class="pill" href="resume.pdf" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
+ </div>
+ </section>`;
+else if(key==='contact')article.innerHTML=`<div class="tag">Contact</div><h2>Let’s talk.</h2><p>Open to front-end and mobile development roles in New York City and remote teams.</p><a class="under" href="mailto:gabpeguero4@gmail.com">Gabpeguero4@gmail.com ↗</a> <button id="copy" class="circle" aria-label="Copy email">⧉</button><p role="status" id="status"></p>`;
+else if(key==='hanger'){
+ article.innerHTML=`<div class="tag">Project</div><h2>Hanger</h2><div class="tech">JavaScript · CSS · Web Storage</div>
+ <p>I wanted to see how a new piece would fit into my wardrobe before buying it. Hanger lets you combine clothes you own with pieces you’re considering and save a look for later.</p>
+ <div class="hanger-media">
+ <video controls playsinline muted preload="none" poster="hanger/closet.webp" aria-label="Silent demo of choosing and previewing an outfit in Hanger" src="hanger/demo.mp4"></video>
+ <a href="hanger/closet.webp" target="_blank" rel="noopener"><img src="hanger/closet.webp" alt="View full-size closet with the olive sweater and four selected pieces"></a>
+ <a href="hanger/fitting-room.webp" target="_blank" rel="noopener"><img src="hanger/fitting-room.webp" alt="Virtual fitting room showing the featured outfit worn, with the before-and-after toggle and saved look"></a>
+ <a href="hanger/accessories.webp" target="_blank" rel="noopener"><img src="hanger/accessories.webp" alt="View full-size accessories shelf with a camel beanie between two caps"></a>
+ </div>
+ <p>I used CSS to animate the hangers and JavaScript to guide outfit selection. Web Storage keeps saved looks in the browser. The fitting room uses a pre-generated AI image to show how one featured outfit would look.</p>`
+}
+else{const [title,intro,detail,pics,tech,repo,url]=projects[key];article.innerHTML=`<div class="tag">Project</div><h2>${title}</h2><div class="tech">${tech}</div><p>${intro}</p><div class="pictures ${key==='film'?'screens':'multi'}">${pics.map(p=>'<img alt="'+({home:'Study dashboard',exams:'Quiz progress charts',menu:'Add study materials',library:'Course library',login:'Netflix Clone sign-in screen with Continue as Guest',film:'Netflix Clone home page featuring Avengers: Doomsday',catalog:'Trending and Action rows with a preview of The Odyssey'})[p]+'" src="'+p+'.png">').join('')}</div><p>${detail}</p><div class="actions"><a class="pill" href="https://github.com/Gabecera/${repo}" target="_blank" rel="noopener">GitHub ↗</a>${url?'<a class="under" target="_blank" rel="noopener" href="'+url+'">Live demo ↗</a>':''}</div>`}
+modal.setAttribute('aria-label',article.querySelector('h2').textContent);if(!modal.open)modal.showModal();modal.scrollTop=0;
+if(key==='hanger'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData){
+ const video=article.querySelector('video');
+ video.muted=true;
+ video.play().catch(()=>{ /* Playback controls remain available. */ });
+}
+if(key==='contact')document.querySelector('#copy').onclick=async()=>{let msg=document.querySelector('#status');try{await navigator.clipboard.writeText('Gabpeguero4@gmail.com');msg.textContent='Email copied'}catch{msg.textContent='Select the email address to copy it.'}}}
+modal.addEventListener('close',()=>article.querySelector('video')?.pause());
+function select(i){current=(i+panels.length)%panels.length;panels.forEach((p,j)=>{p.classList.toggle('current',j===current);p.setAttribute('aria-expanded',String(j===current))});document.querySelector('#count').textContent='0'+(current+1)+' / 0'+panels.length}
+panels.forEach((p,i)=>{p.onpointerenter=e=>{if(e.pointerType==='mouse')select(i)};p.onclick=()=>i===current?show(p.dataset.key):select(i);p.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){select(i+(e.key==='ArrowLeft'?-1:1));panels[current].focus()}}});select(0);
+document.querySelector('#prev').onclick=()=>select(current-1);document.querySelector('#next').onclick=()=>select(current+1);
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>show(b.dataset.open));modal.onclick=e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
+</script><script>
+(()=>{
+ const enabled=matchMedia('(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
+ const halo=document.createElement('div');
+ halo.className='cursor-glow';
+ halo.setAttribute('aria-hidden','true');
+ document.body.append(halo);
+ let frame=0,x=0,y=0;
+ for(const panel of panels){
+   const spot=document.createElement('span');
+   spot.className='spot';
+   spot.setAttribute('aria-hidden','true');
+   panel.append(spot);
+   panel.addEventListener('pointermove',e=>{
+     if(!enabled.matches||document.documentElement.dataset.theme!=='dark'||e.pointerType!=='mouse')return;
+     const rect=panel.getBoundingClientRect();
+     spot.style.setProperty('--cell-x',Math.floor((e.clientX-rect.left)/26)*26+'px');
+     spot.style.setProperty('--cell-y',Math.floor((e.clientY-rect.top)/26)*26+'px');
+     spot.style.setProperty('--x',e.clientX-rect.left+'px');
+     spot.style.setProperty('--y',e.clientY-rect.top+'px');
+   });
+ }
+ function hide(){
+   cancelAnimationFrame(frame);
+   frame=0;
+   halo.classList.remove('visible');
+ }
+ function draw(){
+   frame=0;
+   halo.style.setProperty('--mx',x+'px');
+   halo.style.setProperty('--my',y+'px');
+   halo.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
+   halo.classList.add('visible');
+ }
+ window.addEventListener('pointermove',event=>{
+   if(document.documentElement.dataset.theme!=='dark'||!enabled.matches||event.pointerType!=='mouse'){hide();return}
+   x=event.clientX;
+   y=event.clientY;
+   if(!frame)frame=requestAnimationFrame(draw);
+ },{passive:true});
+ document.documentElement.addEventListener('pointerleave',hide);
+ window.addEventListener('blur',hide);
+ document.addEventListener('visibilitychange',hide);
+ enabled.addEventListener('change',hide);
+})();
+</script></body></html>
